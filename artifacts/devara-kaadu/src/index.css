@@ -70,7 +70,7 @@
   @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
 }
 
-/* LIGHT MODE */
+/* LIGHT MODE — deep forest green */
 :root {
   --button-outline: rgba(0,0,0, .10);
   --badge-outline: rgba(0,0,0, .05);
@@ -80,57 +80,56 @@
   --elevate-1: rgba(0,0,0, .03);
   --elevate-2: rgba(0,0,0, .08);
 
-  /* Deep earthy tones */
-  --background: 45 29% 94%; /* #f4f1ea */
-  --foreground: 140 28% 14%; /* #1a2e20 */
+  /* Rich forest palette */
+  --background: 120 18% 95%;       /* pale sage white */
+  --foreground: 150 45% 10%;       /* deep forest night */
 
-  --border: 45 15% 85%; /* #dfdbd2 */
+  --border: 130 18% 82%;
+  --input: 130 15% 78%;
+  --ring: 142 50% 30%;
 
-  --card: 45 33% 97%; /* #f8f6f0 */
-  --card-foreground: 140 28% 14%;
-  --card-border: 45 15% 85%;
+  --card: 120 22% 97%;
+  --card-foreground: 150 45% 10%;
+  --card-border: 130 18% 85%;
 
-  --sidebar: 140 28% 14%;
-  --sidebar-foreground: 45 29% 94%;
-  --sidebar-border: 140 28% 10%;
-  --sidebar-primary: 146 26% 26%;
-  --sidebar-primary-foreground: 45 29% 94%;
-  --sidebar-accent: 146 26% 26%;
-  --sidebar-accent-foreground: 45 29% 94%;
-  --sidebar-ring: 31 53% 64%;
+  --sidebar: 150 45% 10%;
+  --sidebar-foreground: 120 22% 97%;
+  --sidebar-border: 150 40% 8%;
+  --sidebar-primary: 142 50% 30%;
+  --sidebar-primary-foreground: 120 22% 97%;
+  --sidebar-accent: 142 40% 22%;
+  --sidebar-accent-foreground: 120 22% 97%;
+  --sidebar-ring: 36 65% 58%;
 
-  --popover: 45 33% 97%;
-  --popover-foreground: 140 28% 14%;
-  --popover-border: 45 15% 85%;
+  --popover: 120 22% 97%;
+  --popover-foreground: 150 45% 10%;
+  --popover-border: 130 18% 85%;
 
-  --primary: 146 26% 26%; /* #315343 */
-  --primary-foreground: 45 29% 94%;
+  --primary: 142 50% 28%;          /* deep emerald */
+  --primary-foreground: 120 22% 97%;
 
-  --secondary: 40 25% 88%; /* #e6e2d6 */
-  --secondary-foreground: 140 28% 14%;
+  --secondary: 130 20% 88%;        /* sage mist */
+  --secondary-foreground: 150 45% 10%;
 
-  --muted: 40 25% 88%;
-  --muted-foreground: 140 10% 40%; /* #5c6e63 */
+  --muted: 130 18% 88%;
+  --muted-foreground: 150 20% 38%;
 
-  --accent: 31 53% 64%; /* #d4a373 */
-  --accent-foreground: 140 28% 14%;
+  --accent: 36 65% 55%;            /* warm amber/gold — like sunlight through leaves */
+  --accent-foreground: 150 45% 10%;
 
-  --destructive: 0 70% 40%;
-  --destructive-foreground: 45 29% 94%;
+  --destructive: 0 70% 38%;
+  --destructive-foreground: 120 22% 97%;
 
-  --input: 45 15% 80%;
-  --ring: 146 26% 26%;
-
-  --chart-1: 146 26% 26%;
-  --chart-2: 31 53% 64%;
-  --chart-3: 140 10% 40%;
-  --chart-4: 40 25% 88%;
-  --chart-5: 140 28% 14%;
+  --chart-1: 142 50% 28%;
+  --chart-2: 36 65% 55%;
+  --chart-3: 150 20% 38%;
+  --chart-4: 130 20% 88%;
+  --chart-5: 150 45% 10%;
 
   --app-font-sans: 'Plus Jakarta Sans', sans-serif;
   --app-font-serif: 'Fraunces', serif;
   --app-font-mono: 'Space Mono', monospace;
-  
+
   --radius: 0.75rem;
 }
 
@@ -142,50 +141,50 @@
   --elevate-1: rgba(255,255,255, .04);
   --elevate-2: rgba(255,255,255, .09);
 
-  --background: 140 28% 10%; /* #122117 */
-  --foreground: 45 29% 94%; /* #f4f1ea */
+  --background: 150 40% 7%;        /* forest midnight */
+  --foreground: 120 18% 92%;
 
-  --border: 140 20% 20%;
-  --card: 140 28% 14%;
-  --card-foreground: 45 29% 94%;
-  --card-border: 140 20% 20%;
+  --border: 150 30% 18%;
+  --input: 150 30% 18%;
+  --ring: 142 50% 40%;
 
-  --sidebar: 140 28% 10%;
-  --sidebar-foreground: 45 29% 94%;
-  --sidebar-border: 140 20% 20%;
-  --sidebar-primary: 146 26% 26%;
-  --sidebar-primary-foreground: 45 29% 94%;
-  --sidebar-accent: 140 20% 20%;
-  --sidebar-accent-foreground: 45 29% 94%;
-  --sidebar-ring: 31 53% 64%;
+  --card: 150 40% 10%;
+  --card-foreground: 120 18% 92%;
+  --card-border: 150 30% 18%;
 
-  --popover: 140 28% 14%;
-  --popover-foreground: 45 29% 94%;
-  --popover-border: 140 20% 20%;
+  --sidebar: 150 40% 7%;
+  --sidebar-foreground: 120 18% 92%;
+  --sidebar-border: 150 30% 18%;
+  --sidebar-primary: 142 50% 40%;
+  --sidebar-primary-foreground: 120 18% 92%;
+  --sidebar-accent: 150 30% 18%;
+  --sidebar-accent-foreground: 120 18% 92%;
+  --sidebar-ring: 36 65% 58%;
 
-  --primary: 146 26% 40%; /* Lighter emerald for dark mode */
-  --primary-foreground: 45 29% 94%;
+  --popover: 150 40% 10%;
+  --popover-foreground: 120 18% 92%;
+  --popover-border: 150 30% 18%;
 
-  --secondary: 140 20% 20%;
-  --secondary-foreground: 45 29% 94%;
+  --primary: 142 55% 42%;          /* vivid emerald in dark */
+  --primary-foreground: 150 40% 7%;
 
-  --muted: 140 20% 20%;
-  --muted-foreground: 45 15% 70%;
+  --secondary: 150 30% 18%;
+  --secondary-foreground: 120 18% 92%;
 
-  --accent: 31 53% 64%;
-  --accent-foreground: 140 28% 10%;
+  --muted: 150 30% 18%;
+  --muted-foreground: 120 15% 65%;
 
-  --destructive: 0 70% 50%;
-  --destructive-foreground: 45 29% 94%;
+  --accent: 36 65% 60%;
+  --accent-foreground: 150 40% 7%;
 
-  --input: 140 20% 20%;
-  --ring: 146 26% 40%;
+  --destructive: 0 70% 52%;
+  --destructive-foreground: 120 18% 92%;
 
-  --chart-1: 146 26% 40%;
-  --chart-2: 31 53% 64%;
-  --chart-3: 45 15% 70%;
-  --chart-4: 140 20% 20%;
-  --chart-5: 45 29% 94%;
+  --chart-1: 142 55% 42%;
+  --chart-2: 36 65% 60%;
+  --chart-3: 120 15% 65%;
+  --chart-4: 150 30% 18%;
+  --chart-5: 120 18% 92%;
 }
 
 @layer base {
@@ -200,4 +199,23 @@
   h1, h2, h3, h4, h5, h6 {
     @apply font-serif tracking-tight;
   }
+}
+
+/* Subtle forest texture overlay on hero */
+.hero-overlay {
+  background: linear-gradient(
+    to bottom,
+    rgba(10, 40, 20, 0.55) 0%,
+    rgba(10, 40, 20, 0.35) 50%,
+    rgba(10, 40, 20, 0.65) 100%
+  );
+}
+
+/* Hover lift for cards */
+.hover-elevate {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.hover-elevate:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(20, 70, 35, 0.15);
 }

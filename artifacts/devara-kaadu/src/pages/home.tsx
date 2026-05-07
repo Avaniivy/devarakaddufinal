@@ -16,7 +16,7 @@ export default function Home() {
         <div className="absolute inset-0 bg-black/40 z-10" />
         <div 
           className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: "url('/hero-bg.png')" }}
+          style={{ backgroundImage: "url('https://images.unsplash.com/photo-1448375240586-882707db888b?w=1600&q=85')" }}
         />
         <div className="relative z-20 container mx-auto px-4 text-center text-white">
           <h1 className="text-5xl md:text-7xl font-serif font-bold tracking-tight mb-6 drop-shadow-lg">
