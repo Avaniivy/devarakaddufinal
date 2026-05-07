@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Devara Kaadu"
+version = "1.0.0"
+id = "artifacts/devara-kaadu"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 18364
+
+[services.development]
+run = "pnpm --filter @workspace/devara-kaadu run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/devara-kaadu", "run", "build" ]
+publicDir = "artifacts/devara-kaadu/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18364"
+BASE_PATH = "/"

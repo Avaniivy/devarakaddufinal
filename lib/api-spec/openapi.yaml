@@ -1,15 +1,23 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Devara Kaadu - Sacred Grove Sentinel API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: groves
+    description: Sacred grove operations
+  - name: species
+    description: Plant/animal species operations
+  - name: legends
+    description: Myths and legends operations
+  - name: alerts
+    description: Conservation alert operations
+
 paths:
   /healthz:
     get:
@@ -24,6 +32,388 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /groves:
+    get:
+      operationId: listGroves
+      tags: [groves]
+      summary: List all sacred groves
+      parameters:
+        - name: search
+          in: query
+          schema:
+            type: string
+        - name: groveType
+          in: query
+          schema:
+            type: string
+        - name: state
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: List of groves
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Grove"
+    post:
+      operationId: createGrove
+      tags: [groves]
+      summary: Create a new grove
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateGroveBody"
+      responses:
+        "201":
+          description: Created grove
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Grove"
+
+  /groves/summary:
+    get:
+      operationId: getGrovesSummary
+      tags: [groves]
+      summary: Summary statistics about groves
+      responses:
+        "200":
+          description: Grove statistics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GrovesSummary"
+
+  /groves/{id}:
+    get:
+      operationId: getGrove
+      tags: [groves]
+      summary: Get a grove by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Grove details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Grove"
+        "404":
+          description: Not found
+    patch:
+      operationId: updateGrove
+      tags: [groves]
+      summary: Update a grove
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateGroveBody"
+      responses:
+        "200":
+          description: Updated grove
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Grove"
+        "404":
+          description: Not found
+    delete:
+      operationId: deleteGrove
+      tags: [groves]
+      summary: Delete a grove
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /groves/{groveId}/species:
+    get:
+      operationId: listGroveSpecies
+      tags: [species]
+      summary: List species found in a grove
+      parameters:
+        - name: groveId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of species
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Species"
+
+  /groves/{groveId}/legends:
+    get:
+      operationId: listGroveLegends
+      tags: [legends]
+      summary: List legends for a grove
+      parameters:
+        - name: groveId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of legends
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Legend"
+
+  /groves/{groveId}/alerts:
+    get:
+      operationId: listGroveAlerts
+      tags: [alerts]
+      summary: List alerts for a specific grove
+      parameters:
+        - name: groveId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of alerts
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Alert"
+
+  /species:
+    get:
+      operationId: listSpecies
+      tags: [species]
+      summary: List all species
+      parameters:
+        - name: search
+          in: query
+          schema:
+            type: string
+        - name: conservationStatus
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: List of species
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Species"
+    post:
+      operationId: createSpecies
+      tags: [species]
+      summary: Add a new species record
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateSpeciesBody"
+      responses:
+        "201":
+          description: Created species
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Species"
+
+  /species/{id}:
+    get:
+      operationId: getSpecies
+      tags: [species]
+      summary: Get a species by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Species details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Species"
+        "404":
+          description: Not found
+
+  /legends:
+    get:
+      operationId: listLegends
+      tags: [legends]
+      summary: List all myths and legends
+      parameters:
+        - name: legendType
+          in: query
+          schema:
+            type: string
+            enum: [traditional, scientific]
+      responses:
+        "200":
+          description: List of legends
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Legend"
+    post:
+      operationId: createLegend
+      tags: [legends]
+      summary: Add a new legend
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateLegendBody"
+      responses:
+        "201":
+          description: Created legend
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Legend"
+
+  /alerts:
+    get:
+      operationId: listAlerts
+      tags: [alerts]
+      summary: List all conservation alerts
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [reported, investigating, resolved]
+        - name: alertType
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: List of alerts
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Alert"
+    post:
+      operationId: createAlert
+      tags: [alerts]
+      summary: Report a new conservation alert
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateAlertBody"
+      responses:
+        "201":
+          description: Created alert
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Alert"
+
+  /alerts/stats:
+    get:
+      operationId: getAlertStats
+      tags: [alerts]
+      summary: Get alert statistics
+      responses:
+        "200":
+          description: Alert statistics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AlertStats"
+
+  /alerts/{id}:
+    get:
+      operationId: getAlert
+      tags: [alerts]
+      summary: Get an alert by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Alert details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Alert"
+        "404":
+          description: Not found
+    patch:
+      operationId: updateAlert
+      tags: [alerts]
+      summary: Update alert status
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateAlertBody"
+      responses:
+        "200":
+          description: Updated alert
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Alert"
+        "404":
+          description: Not found
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +424,355 @@ components:
       required:
         - status
 
+    Grove:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        groveType:
+          type: string
+          description: "e.g. Kaavu, Bana, Devarakadu, Oran, Sarna"
+        state:
+          type: string
+        district:
+          type: string
+        deity:
+          type: ["string", "null"]
+        description:
+          type: string
+        area:
+          type: ["string", "null"]
+        conservationStatus:
+          type: string
+          description: "e.g. Well-preserved, Threatened, Critical"
+        latitude:
+          type: ["number", "null"]
+        longitude:
+          type: ["number", "null"]
+        imageUrl:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - name
+        - groveType
+        - state
+        - district
+        - description
+        - conservationStatus
+        - createdAt
+
+    CreateGroveBody:
+      type: object
+      properties:
+        name:
+          type: string
+        groveType:
+          type: string
+        state:
+          type: string
+        district:
+          type: string
+        deity:
+          type: ["string", "null"]
+        description:
+          type: string
+        area:
+          type: ["string", "null"]
+        conservationStatus:
+          type: string
+        latitude:
+          type: ["number", "null"]
+        longitude:
+          type: ["number", "null"]
+        imageUrl:
+          type: ["string", "null"]
+      required:
+        - name
+        - groveType
+        - state
+        - district
+        - description
+        - conservationStatus
+
+    UpdateGroveBody:
+      type: object
+      properties:
+        name:
+          type: string
+        groveType:
+          type: string
+        state:
+          type: string
+        district:
+          type: string
+        deity:
+          type: ["string", "null"]
+        description:
+          type: string
+        area:
+          type: ["string", "null"]
+        conservationStatus:
+          type: string
+        latitude:
+          type: ["number", "null"]
+        longitude:
+          type: ["number", "null"]
+        imageUrl:
+          type: ["string", "null"]
+
+    GrovesSummary:
+      type: object
+      properties:
+        total:
+          type: integer
+        byType:
+          type: array
+          items:
+            type: object
+            properties:
+              groveType:
+                type: string
+              count:
+                type: integer
+            required:
+              - groveType
+              - count
+        byState:
+          type: array
+          items:
+            type: object
+            properties:
+              state:
+                type: string
+              count:
+                type: integer
+            required:
+              - state
+              - count
+        byStatus:
+          type: array
+          items:
+            type: object
+            properties:
+              conservationStatus:
+                type: string
+              count:
+                type: integer
+            required:
+              - conservationStatus
+              - count
+      required:
+        - total
+        - byType
+        - byState
+        - byStatus
+
+    Species:
+      type: object
+      properties:
+        id:
+          type: integer
+        groveId:
+          type: ["integer", "null"]
+        commonName:
+          type: string
+        scientificName:
+          type: string
+        conservationStatus:
+          type: string
+          description: "e.g. Endangered, Vulnerable, Least Concern"
+        description:
+          type: string
+        medicinalUses:
+          type: ["string", "null"]
+        culturalSignificance:
+          type: ["string", "null"]
+        imageUrl:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - commonName
+        - scientificName
+        - conservationStatus
+        - description
+        - createdAt
+
+    CreateSpeciesBody:
+      type: object
+      properties:
+        groveId:
+          type: ["integer", "null"]
+        commonName:
+          type: string
+        scientificName:
+          type: string
+        conservationStatus:
+          type: string
+        description:
+          type: string
+        medicinalUses:
+          type: ["string", "null"]
+        culturalSignificance:
+          type: ["string", "null"]
+        imageUrl:
+          type: ["string", "null"]
+      required:
+        - commonName
+        - scientificName
+        - conservationStatus
+        - description
+
+    Legend:
+      type: object
+      properties:
+        id:
+          type: integer
+        groveId:
+          type: integer
+        title:
+          type: string
+        legendType:
+          type: string
+          description: "traditional or scientific"
+        content:
+          type: string
+        deity:
+          type: ["string", "null"]
+        source:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - groveId
+        - title
+        - legendType
+        - content
+        - createdAt
+
+    CreateLegendBody:
+      type: object
+      properties:
+        groveId:
+          type: integer
+        title:
+          type: string
+        legendType:
+          type: string
+        content:
+          type: string
+        deity:
+          type: ["string", "null"]
+        source:
+          type: ["string", "null"]
+      required:
+        - groveId
+        - title
+        - legendType
+        - content
+
+    Alert:
+      type: object
+      properties:
+        id:
+          type: integer
+        groveId:
+          type: ["integer", "null"]
+        groveName:
+          type: ["string", "null"]
+        alertType:
+          type: string
+          description: "e.g. tree_cutting, waste_dumping, encroachment, fire, other"
+        description:
+          type: string
+        status:
+          type: string
+          description: "reported, investigating, resolved"
+        reportedBy:
+          type: ["string", "null"]
+        location:
+          type: ["string", "null"]
+        imageUrl:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - alertType
+        - description
+        - status
+        - createdAt
+        - updatedAt
+
+    CreateAlertBody:
+      type: object
+      properties:
+        groveId:
+          type: ["integer", "null"]
+        groveName:
+          type: ["string", "null"]
+        alertType:
+          type: string
+        description:
+          type: string
+        reportedBy:
+          type: ["string", "null"]
+        location:
+          type: ["string", "null"]
+        imageUrl:
+          type: ["string", "null"]
+      required:
+        - alertType
+        - description
+
+    UpdateAlertBody:
+      type: object
+      properties:
+        status:
+          type: string
+          enum: [reported, investigating, resolved]
+        description:
+          type: string
+
+    AlertStats:
+      type: object
+      properties:
+        total:
+          type: integer
+        reported:
+          type: integer
+        investigating:
+          type: integer
+        resolved:
+          type: integer
+        byType:
+          type: array
+          items:
+            type: object
+            properties:
+              alertType:
+                type: string
+              count:
+                type: integer
+            required:
+              - alertType
+              - count
+      required:
+        - total
+        - reported
+        - investigating
+        - resolved
+        - byType

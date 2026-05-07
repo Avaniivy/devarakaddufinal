@@ -1,0 +1,20 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "9jMSaz1hW3MnXbsxmBsdv"
+uri = "file://artifacts/devara-kaadu/public/hero-bg.png"
+type = "image"
+title = "Forest temple background"
+
+[[generated]]
+id = "HMjZppguYNOF9CFzNZZ3l"
+uri = "file://artifacts/devara-kaadu/public/grove-feature.png"
+type = "image"
+title = "Sacred grove tree detail"
+
+[[generated]]
+id = "8W2fyvJHT1lkM8FMkxXZ4"
+uri = "file://artifacts/devara-kaadu/public/logo-mark.png"
+type = "image"
+title = "Devara Kaadu Logo"
