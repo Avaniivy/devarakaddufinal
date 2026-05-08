@@ -1,8 +1,18 @@
 import { Link, useLocation } from "wouter";
-import { TreePine, AlertTriangle, BookOpen, Leaf, Map } from "lucide-react";
+import { TreePine, AlertTriangle, BookOpen, Leaf, Map, LogIn, LogOut, User } from "lucide-react";
+import { useAuth } from "@/context/auth";
+import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const [location] = useLocation();
+  const { user, isLoading, logout } = useAuth();
 
   const navItems = [
     { href: "/", label: "Sanctuary", icon: TreePine },
@@ -20,7 +30,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             <TreePine className="h-6 w-6 text-primary" />
             <span className="font-serif font-bold text-lg tracking-tight text-primary">Devara Kaadu</span>
           </Link>
-          <nav className="flex items-center gap-6 text-sm font-medium">
+          <nav className="flex items-center gap-6 text-sm font-medium flex-1">
             {navItems.map((item) => {
               const Icon = item.icon;
               const isActive = location === item.href || (item.href !== "/" && location.startsWith(item.href));
@@ -38,6 +48,43 @@ export function Layout({ children }: { children: React.ReactNode }) {
               );
             })}
           </nav>
+
+          {/* Auth section */}
+          <div className="ml-auto">
+            {!isLoading && (
+              user ? (
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button variant="outline" size="sm" className="gap-2">
+                      <User className="h-4 w-4" />
+                      <span className="font-medium">{user.displayName ?? user.username}</span>
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="end" className="w-44">
+                    <div className="px-2 py-1.5">
+                      <p className="text-xs text-muted-foreground">Signed in as</p>
+                      <p className="text-sm font-medium truncate">{user.username}</p>
+                    </div>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem
+                      className="cursor-pointer text-destructive focus:text-destructive gap-2"
+                      onClick={logout}
+                    >
+                      <LogOut className="h-4 w-4" />
+                      Sign out
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              ) : (
+                <Button variant="outline" size="sm" asChild className="gap-2">
+                  <Link href="/login">
+                    <LogIn className="h-4 w-4" />
+                    Sign In
+                  </Link>
+                </Button>
+              )
+            )}
+          </div>
         </div>
       </header>
       <main className="flex-1">

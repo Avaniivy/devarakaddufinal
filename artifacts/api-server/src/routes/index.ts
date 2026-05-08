@@ -5,10 +5,12 @@ import speciesRouter from "./species";
 import legendsRouter from "./legends";
 import alertsRouter from "./alerts";
 import storageRouter from "./storage";
+import authRouter from "./auth";
 
 const router: IRouter = Router();
 
 router.use(healthRouter);
+router.use(authRouter);
 router.use(storageRouter);
 router.use(grovesRouter);
 router.use(speciesRouter);

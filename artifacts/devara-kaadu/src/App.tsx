@@ -4,6 +4,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 import { Layout } from "@/components/layout";
+import { AuthProvider } from "@/context/auth";
 
 import Home from "@/pages/home";
 import Groves from "@/pages/groves";
@@ -12,23 +13,29 @@ import Species from "@/pages/species";
 import Legends from "@/pages/legends";
 import Alerts from "@/pages/alerts";
 import AlertNew from "@/pages/alert-new";
+import Login from "@/pages/login";
 
 const queryClient = new QueryClient();
 
 function Router() {
   return (
-    <Layout>
-      <Switch>
-        <Route path="/" component={Home} />
-        <Route path="/groves" component={Groves} />
-        <Route path="/groves/:id" component={GroveDetail} />
-        <Route path="/species" component={Species} />
-        <Route path="/legends" component={Legends} />
-        <Route path="/alerts" component={Alerts} />
-        <Route path="/alerts/new" component={AlertNew} />
-        <Route component={NotFound} />
-      </Switch>
-    </Layout>
+    <Switch>
+      <Route path="/login" component={Login} />
+      <Route>
+        <Layout>
+          <Switch>
+            <Route path="/" component={Home} />
+            <Route path="/groves" component={Groves} />
+            <Route path="/groves/:id" component={GroveDetail} />
+            <Route path="/species" component={Species} />
+            <Route path="/legends" component={Legends} />
+            <Route path="/alerts" component={Alerts} />
+            <Route path="/alerts/new" component={AlertNew} />
+            <Route component={NotFound} />
+          </Switch>
+        </Layout>
+      </Route>
+    </Switch>
   );
 }
 
@@ -37,7 +44,9 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
-          <Router />
+          <AuthProvider>
+            <Router />
+          </AuthProvider>
         </WouterRouter>
         <Toaster />
       </TooltipProvider>
