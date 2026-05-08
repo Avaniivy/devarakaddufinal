@@ -106,18 +106,15 @@ export default function AlertNew() {
   };
 
   return (
-    <div className="container mx-auto px-4 py-10 max-w-2xl">
-      <Button variant="ghost" asChild className="mb-6 -ml-2">
-        <Link href="/alerts">
-          <ArrowLeft className="h-4 w-4 mr-2" />Back to Alerts
+    <div className="px-4 py-4 max-w-2xl mx-auto">
+      <div className="flex items-center gap-3 mb-5">
+        <Link href="/alerts" className="flex items-center justify-center w-8 h-8 rounded-full bg-muted hover:bg-muted/70 transition-colors">
+          <ArrowLeft className="h-4 w-4 text-foreground" />
         </Link>
-      </Button>
-
-      <div className="mb-8">
-        <h1 className="text-4xl font-serif font-bold mb-2">Report a Conservation Alert</h1>
-        <p className="text-muted-foreground">
-          Help protect India's sacred groves by reporting environmental threats. Your report will be reviewed by conservation authorities.
-        </p>
+        <div>
+          <h1 className="text-lg font-serif font-bold text-foreground leading-tight">Report Alert</h1>
+          <p className="text-[11px] text-muted-foreground">Flag a conservation threat</p>
+        </div>
       </div>
 
       <Card>

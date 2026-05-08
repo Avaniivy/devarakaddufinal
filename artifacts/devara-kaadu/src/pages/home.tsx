@@ -1,163 +1,212 @@
 import { Link } from "wouter";
-import { TreePine, AlertTriangle, ShieldCheck, MapPin } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { useGetGrovesSummary, useGetAlertStats, useListGroves } from "@workspace/api-client-react";
+import { TreePine, AlertTriangle, ShieldCheck, MapPin, Plus, ChevronRight, Bell } from "lucide-react";
+import { useGetGrovesSummary, useGetAlertStats, useListGroves, useListAlerts } from "@workspace/api-client-react";
+import { useAuth } from "@/context/auth";
+
+const statusColor: Record<string, string> = {
+  "Well-preserved": "bg-emerald-100 text-emerald-800",
+  "Threatened": "bg-amber-100 text-amber-800",
+  "Critical": "bg-red-100 text-red-800",
+};
+
+const alertStatusColor: Record<string, string> = {
+  reported: "bg-red-100 text-red-700",
+  investigating: "bg-amber-100 text-amber-700",
+  resolved: "bg-green-100 text-green-700",
+};
+
+const alertTypeLabels: Record<string, string> = {
+  tree_cutting: "Tree Cutting",
+  waste_dumping: "Waste Dumping",
+  encroachment: "Encroachment",
+  fire: "Fire",
+  other: "Other",
+};
 
 export default function Home() {
+  const { user } = useAuth();
   const { data: summary, isLoading: isLoadingSummary } = useGetGrovesSummary();
   const { data: alertStats, isLoading: isLoadingAlerts } = useGetAlertStats();
-  const { data: featuredGroves, isLoading: isLoadingGroves } = useListGroves({ });
+  const { data: groves, isLoading: isLoadingGroves } = useListGroves({});
+  const { data: recentAlerts, isLoading: isLoadingRecentAlerts } = useListAlerts({ status: "reported" });
+
+  const greeting = () => {
+    const h = new Date().getHours();
+    if (h < 12) return "Good morning";
+    if (h < 17) return "Good afternoon";
+    return "Good evening";
+  };
 
   return (
-    <div className="flex flex-col gap-12 pb-12">
-      {/* Hero Section */}
-      <section className="relative w-full h-[600px] flex items-center justify-center">
-        <div className="absolute inset-0 bg-black/40 z-10" />
-        <div 
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: "url('https://images.unsplash.com/photo-1448375240586-882707db888b?w=1600&q=85')" }}
-        />
-        <div className="relative z-20 container mx-auto px-4 text-center text-white">
-          <h1 className="text-5xl md:text-7xl font-serif font-bold tracking-tight mb-6 drop-shadow-lg">
-            Devara Kaadu
-          </h1>
-          <p className="text-xl md:text-2xl max-w-2xl mx-auto font-medium drop-shadow-md mb-8 text-white/90">
-            A digital sanctuary for India's sacred groves. Discover ancient wisdom, document biodiversity, and protect our ecological heritage.
+    <div className="flex flex-col">
+      {/* Hero Strip */}
+      <div
+        className="relative px-4 pt-6 pb-8"
+        style={{
+          backgroundImage: "url('https://images.unsplash.com/photo-1448375240586-882707db888b?w=800&q=80')",
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+        }}
+      >
+        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/50 to-black/70" />
+        <div className="relative z-10">
+          <p className="text-white/70 text-sm mb-0.5">
+            {greeting()}{user ? `, ${user.displayName ?? user.username}` : ""}
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-4">
-            <Button size="lg" className="bg-primary/90 hover:bg-primary text-primary-foreground backdrop-blur" asChild>
-              <Link href="/groves">Explore Groves</Link>
-            </Button>
-            <Button size="lg" variant="outline" className="bg-background/20 hover:bg-background/40 text-white border-white/30 backdrop-blur" asChild>
-              <Link href="/alerts/new">Report Alert</Link>
-            </Button>
+          <h1 className="text-white text-2xl font-serif font-bold mb-5">
+            Sacred Grove Sentinel
+          </h1>
+
+          {/* Stat Pills */}
+          <div className="flex gap-2.5">
+            <div className="flex-1 bg-white/15 backdrop-blur rounded-xl px-3 py-2.5 border border-white/20">
+              <p className="text-white/60 text-[10px] uppercase tracking-wide mb-0.5">Groves</p>
+              {isLoadingSummary ? (
+                <div className="h-6 w-8 bg-white/20 rounded animate-pulse" />
+              ) : (
+                <p className="text-white text-xl font-bold leading-none">{summary?.total ?? 0}</p>
+              )}
+            </div>
+            <div className="flex-1 bg-white/15 backdrop-blur rounded-xl px-3 py-2.5 border border-white/20">
+              <p className="text-white/60 text-[10px] uppercase tracking-wide mb-0.5">Alerts</p>
+              {isLoadingAlerts ? (
+                <div className="h-6 w-8 bg-white/20 rounded animate-pulse" />
+              ) : (
+                <p className="text-white text-xl font-bold leading-none">{alertStats?.reported ?? 0}</p>
+              )}
+            </div>
+            <div className="flex-1 bg-white/15 backdrop-blur rounded-xl px-3 py-2.5 border border-white/20">
+              <p className="text-white/60 text-[10px] uppercase tracking-wide mb-0.5">Safe</p>
+              {isLoadingSummary ? (
+                <div className="h-6 w-8 bg-white/20 rounded animate-pulse" />
+              ) : (
+                <p className="text-white text-xl font-bold leading-none">
+                  {summary?.byStatus.find(s => s.conservationStatus === "Well-preserved")?.count ?? 0}
+                </p>
+              )}
+            </div>
           </div>
         </div>
-      </section>
+      </div>
 
-      <div className="container mx-auto px-4">
-        {/* Stats Section */}
-        <section className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
-          <Card className="bg-card border-card-border shadow-sm">
-            <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-lg font-medium">Sacred Groves</CardTitle>
-              <TreePine className="h-5 w-5 text-primary" />
-            </CardHeader>
-            <CardContent>
-              {isLoadingSummary ? (
-                <div className="h-8 w-24 animate-pulse bg-muted rounded" />
-              ) : (
-                <div className="text-3xl font-bold">{summary?.total || 0}</div>
-              )}
-              <p className="text-sm text-muted-foreground mt-1">Documented sanctuaries</p>
-            </CardContent>
-          </Card>
-          
-          <Card className="bg-card border-card-border shadow-sm">
-            <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-lg font-medium">Active Alerts</CardTitle>
-              <AlertTriangle className="h-5 w-5 text-destructive" />
-            </CardHeader>
-            <CardContent>
-              {isLoadingAlerts ? (
-                <div className="h-8 w-24 animate-pulse bg-muted rounded" />
-              ) : (
-                <div className="text-3xl font-bold text-destructive">{alertStats?.reported || 0}</div>
-              )}
-              <p className="text-sm text-muted-foreground mt-1">Requiring immediate attention</p>
-            </CardContent>
-          </Card>
-
-          <Card className="bg-card border-card-border shadow-sm">
-            <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-lg font-medium">Conservation</CardTitle>
-              <ShieldCheck className="h-5 w-5 text-accent" />
-            </CardHeader>
-            <CardContent>
-              {isLoadingSummary ? (
-                <div className="h-8 w-24 animate-pulse bg-muted rounded" />
-              ) : (
-                <div className="text-3xl font-bold text-accent">
-                  {summary?.byStatus.find(s => s.conservationStatus === 'Well-preserved')?.count || 0}
-                </div>
-              )}
-              <p className="text-sm text-muted-foreground mt-1">Well-preserved groves</p>
-            </CardContent>
-          </Card>
+      <div className="flex flex-col gap-6 px-4 pt-5">
+        {/* Quick Actions */}
+        <section>
+          <h2 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-3">Quick Actions</h2>
+          <div className="grid grid-cols-2 gap-3">
+            <Link href="/alerts/new" className="flex items-center gap-3 bg-red-50 border border-red-100 rounded-xl px-4 py-3.5 hover:bg-red-100 transition-colors active:scale-95">
+              <div className="w-9 h-9 rounded-full bg-red-100 flex items-center justify-center shrink-0">
+                <Plus className="h-5 w-5 text-red-600" />
+              </div>
+              <div>
+                <p className="text-sm font-semibold text-red-900">Report Alert</p>
+                <p className="text-xs text-red-600">Flag a threat</p>
+              </div>
+            </Link>
+            <Link href="/species" className="flex items-center gap-3 bg-emerald-50 border border-emerald-100 rounded-xl px-4 py-3.5 hover:bg-emerald-100 transition-colors active:scale-95">
+              <div className="w-9 h-9 rounded-full bg-emerald-100 flex items-center justify-center shrink-0">
+                <TreePine className="h-5 w-5 text-emerald-700" />
+              </div>
+              <div>
+                <p className="text-sm font-semibold text-emerald-900">Species</p>
+                <p className="text-xs text-emerald-600">Browse flora & fauna</p>
+              </div>
+            </Link>
+          </div>
         </section>
 
-        {/* Featured Groves */}
-        <section className="mb-16">
-          <div className="flex items-center justify-between mb-8">
-            <h2 className="text-3xl font-serif font-bold text-foreground">Featured Sanctuaries</h2>
-            <Button variant="ghost" asChild>
-              <Link href="/groves">View All</Link>
-            </Button>
+        {/* Sanctuaries Horizontal Scroll */}
+        <section>
+          <div className="flex items-center justify-between mb-3">
+            <h2 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Sanctuaries</h2>
+            <Link href="/groves" className="flex items-center gap-0.5 text-xs text-primary font-medium">
+              View all <ChevronRight className="h-3.5 w-3.5" />
+            </Link>
           </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {isLoadingGroves ? (
-              Array.from({ length: 3 }).map((_, i) => (
-                <Card key={i} className="animate-pulse">
-                  <div className="h-48 bg-muted rounded-t-lg" />
-                  <CardHeader><div className="h-6 bg-muted rounded w-2/3" /></CardHeader>
-                  <CardContent><div className="h-4 bg-muted rounded w-full" /></CardContent>
-                </Card>
-              ))
-            ) : featuredGroves?.slice(0, 3).map((grove) => (
-              <Card key={grove.id} className="overflow-hidden hover-elevate transition-all group flex flex-col">
-                <div className="aspect-video w-full bg-muted relative overflow-hidden">
-                  {grove.imageUrl ? (
-                    <img 
-                      src={grove.imageUrl} 
-                      alt={grove.name} 
-                      className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500"
-                    />
-                  ) : (
-                    <div className="w-full h-full flex items-center justify-center bg-secondary">
-                      <TreePine className="h-12 w-12 text-muted-foreground/50" />
+          <div className="flex gap-3 overflow-x-auto pb-1 -mx-4 px-4 scrollbar-none">
+            {isLoadingGroves
+              ? Array.from({ length: 4 }).map((_, i) => (
+                  <div key={i} className="shrink-0 w-40 h-52 bg-muted rounded-2xl animate-pulse" />
+                ))
+              : groves?.map((grove) => (
+                  <Link
+                    key={grove.id}
+                    href={`/groves/${grove.id}`}
+                    className="shrink-0 w-40 rounded-2xl overflow-hidden bg-card border border-border/60 flex flex-col active:scale-95 transition-transform"
+                  >
+                    <div className="relative h-24 bg-muted overflow-hidden">
+                      {grove.imageUrl ? (
+                        <img src={grove.imageUrl} alt={grove.name} className="w-full h-full object-cover" />
+                      ) : (
+                        <div className="w-full h-full flex items-center justify-center">
+                          <TreePine className="h-8 w-8 text-muted-foreground/30" />
+                        </div>
+                      )}
+                      <div className="absolute top-1.5 right-1.5">
+                        <span className={`text-[10px] font-medium px-1.5 py-0.5 rounded-full ${statusColor[grove.conservationStatus] ?? "bg-gray-100 text-gray-700"}`}>
+                          {grove.conservationStatus}
+                        </span>
+                      </div>
                     </div>
-                  )}
-                  <div className="absolute top-3 left-3 flex gap-2">
-                    <span className="px-2.5 py-1 text-xs font-medium bg-background/90 backdrop-blur rounded shadow-sm text-foreground">
-                      {grove.groveType}
-                    </span>
-                  </div>
-                </div>
-                <CardHeader>
-                  <CardTitle className="font-serif text-xl">{grove.name}</CardTitle>
-                  <CardDescription className="flex items-center gap-1.5 mt-1">
-                    <MapPin className="h-3.5 w-3.5" />
-                    {grove.district}, {grove.state}
-                  </CardDescription>
-                </CardHeader>
-                <CardContent className="flex-1">
-                  <p className="text-muted-foreground text-sm line-clamp-3">
-                    {grove.description}
-                  </p>
-                </CardContent>
-                <div className="p-6 pt-0 mt-auto">
-                  <Button variant="outline" className="w-full" asChild>
-                    <Link href={`/groves/${grove.id}`}>Explore Sanctuary</Link>
-                  </Button>
-                </div>
-              </Card>
-            ))}
+                    <div className="p-2.5 flex-1">
+                      <p className="text-xs font-serif font-semibold text-foreground leading-tight line-clamp-1">{grove.name}</p>
+                      <p className="text-[10px] text-muted-foreground mt-0.5 flex items-center gap-0.5">
+                        <MapPin className="h-2.5 w-2.5" />{grove.district}
+                      </p>
+                      <span className="mt-1.5 inline-block text-[9px] bg-muted text-muted-foreground px-1.5 py-0.5 rounded-full">{grove.groveType}</span>
+                    </div>
+                  </Link>
+                ))
+            }
           </div>
         </section>
 
-        {/* Call to Action */}
-        <section className="bg-primary/5 rounded-2xl p-8 md:p-12 border border-primary/10 text-center">
-          <h2 className="text-3xl font-serif font-bold mb-4 text-primary">Join the Sentinel Network</h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto mb-8 text-lg">
-            Help us document and protect these fragile ecosystems. Whether you're recording a new species, sharing an ancient legend, or reporting a conservation threat — your contribution matters.
-          </p>
-          <div className="flex flex-wrap justify-center gap-4">
-            <Button size="lg" asChild>
-              <Link href="/alerts/new">Report a Threat</Link>
-            </Button>
+        {/* Recent Alerts */}
+        <section className="pb-2">
+          <div className="flex items-center justify-between mb-3">
+            <h2 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Active Alerts</h2>
+            <Link href="/alerts" className="flex items-center gap-0.5 text-xs text-primary font-medium">
+              View all <ChevronRight className="h-3.5 w-3.5" />
+            </Link>
           </div>
+
+          {isLoadingRecentAlerts ? (
+            <div className="space-y-2">
+              {Array.from({ length: 3 }).map((_, i) => (
+                <div key={i} className="h-16 bg-muted rounded-xl animate-pulse" />
+              ))}
+            </div>
+          ) : recentAlerts?.length === 0 ? (
+            <div className="flex items-center gap-3 bg-emerald-50 border border-emerald-100 rounded-xl px-4 py-4">
+              <ShieldCheck className="h-5 w-5 text-emerald-600 shrink-0" />
+              <p className="text-sm text-emerald-800 font-medium">No active alerts — the groves are safe.</p>
+            </div>
+          ) : (
+            <div className="space-y-2">
+              {recentAlerts?.slice(0, 4).map((alert) => (
+                <Link
+                  key={alert.id}
+                  href="/alerts"
+                  className="flex items-center gap-3 bg-card border border-border/60 rounded-xl px-4 py-3 hover:bg-muted/30 transition-colors active:scale-[0.98]"
+                >
+                  <div className="w-8 h-8 rounded-full bg-red-100 flex items-center justify-center shrink-0">
+                    <AlertTriangle className="h-4 w-4 text-red-600" />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <p className="text-sm font-medium text-foreground truncate">
+                      {alertTypeLabels[alert.alertType] ?? alert.alertType}
+                    </p>
+                    <p className="text-xs text-muted-foreground truncate">
+                      {alert.groveName ?? "Unknown grove"} · {new Date(alert.createdAt).toLocaleDateString()}
+                    </p>
+                  </div>
+                  <span className={`text-[10px] font-medium px-2 py-0.5 rounded-full shrink-0 ${alertStatusColor[alert.status] ?? "bg-gray-100 text-gray-700"}`}>
+                    {alert.status}
+                  </span>
+                </Link>
+              ))}
+            </div>
+          )}
         </section>
       </div>
     </div>
