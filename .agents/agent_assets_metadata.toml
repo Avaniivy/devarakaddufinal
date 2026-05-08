@@ -1,5 +1,4 @@
 uploads = []
-outputs = []
 
 [[generated]]
 id = "9jMSaz1hW3MnXbsxmBsdv"
@@ -18,3 +17,9 @@ id = "8W2fyvJHT1lkM8FMkxXZ4"
 uri = "file://artifacts/devara-kaadu/public/logo-mark.png"
 type = "image"
 title = "Devara Kaadu Logo"
+
+[[outputs]]
+id = "mnIB0LJFWq_NraE83EAw_"
+uri = "file://devara-kaadu-code.txt"
+type = "text"
+title = "Devara Kaadu — Full Source Code"
