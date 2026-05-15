@@ -60,6 +60,65 @@ router.post("/auth/login", async (req, res) => {
   });
 });
 
+router.post("/auth/signup", async (req, res) => {
+  const { username, password, displayName } = req.body as {
+    username?: string;
+    password?: string;
+    displayName?: string;
+  };
+
+  if (!username || !password) {
+    res.status(400).json({ error: "Username and password are required" });
+    return;
+  }
+
+  const trimmed = username.trim().toLowerCase();
+  if (trimmed.length < 3) {
+    res.status(400).json({ error: "Username must be at least 3 characters" });
+    return;
+  }
+  if (password.length < 6) {
+    res.status(400).json({ error: "Password must be at least 6 characters" });
+    return;
+  }
+
+  const [existing] = await db
+    .select()
+    .from(usersTable)
+    .where(eq(usersTable.username, trimmed))
+    .limit(1);
+
+  if (existing) {
+    res.status(409).json({ error: "Username is already taken" });
+    return;
+  }
+
+  const passwordHash = await bcrypt.hash(password, 10);
+  const [newUser] = await db
+    .insert(usersTable)
+    .values({
+      username: trimmed,
+      passwordHash,
+      displayName: displayName?.trim() || null,
+      role: "user",
+    })
+    .returning();
+
+  req.session.userId = newUser.id;
+  req.session.username = newUser.username;
+  req.session.displayName = newUser.displayName ?? undefined;
+  req.session.role = newUser.role;
+
+  res.status(201).json({
+    user: {
+      id: newUser.id,
+      username: newUser.username,
+      displayName: newUser.displayName,
+      role: newUser.role,
+    },
+  });
+});
+
 router.post("/auth/logout", (req, res) => {
   req.session.destroy(() => {
     res.clearCookie("sid");
