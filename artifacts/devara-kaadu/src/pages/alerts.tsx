@@ -95,7 +95,7 @@ export default function Alerts() {
             <p className="text-sm font-medium text-emerald-700">The groves are safe.</p>
           </div>
         ) : (
-          alerts?.map((alert) => (
+          (Array.isArray(alerts) ? alerts : []).map((alert) => (
             <div
               key={alert.id}
               data-testid={`card-alert-${alert.id}`}

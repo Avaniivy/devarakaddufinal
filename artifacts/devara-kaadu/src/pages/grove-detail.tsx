@@ -56,8 +56,9 @@ export default function GroveDetail() {
     );
   }
 
-  const traditionalLegends = legends?.filter((l) => l.legendType === "traditional") ?? [];
-  const scientificLegends = legends?.filter((l) => l.legendType === "scientific") ?? [];
+  const legendsList = Array.isArray(legends) ? legends : [];
+  const traditionalLegends = legendsList.filter((l) => l.legendType === "traditional");
+  const scientificLegends = legendsList.filter((l) => l.legendType === "scientific");
 
   return (
     <div className="container mx-auto px-4 py-10 max-w-4xl">
@@ -162,7 +163,7 @@ export default function GroveDetail() {
             <p className="text-muted-foreground text-center py-10">No species documented yet.</p>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {species?.map((s) => (
+              {(Array.isArray(species) ? species : []).map((s) => (
                 <Card key={s.id} data-testid={`card-species-${s.id}`}>
                   <CardHeader className="pb-2">
                     <div className="flex justify-between items-start gap-2">
@@ -194,7 +195,7 @@ export default function GroveDetail() {
             </div>
           ) : (
             <div className="space-y-4">
-              {alerts?.map((alert) => (
+              {(Array.isArray(alerts) ? alerts : []).map((alert) => (
                 <Card key={alert.id} data-testid={`card-alert-${alert.id}`}>
                   <CardHeader className="pb-2">
                     <div className="flex justify-between items-center gap-2">

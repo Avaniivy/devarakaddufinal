@@ -47,11 +47,31 @@ export default defineConfig({
       : []),
   ],
   resolve: {
-    alias: {
-      "@": path.resolve(import.meta.dirname, "src"),
-      "@assets": path.resolve(import.meta.dirname, "..", "..", "attached_assets"),
-    },
-    dedupe: ["react", "react-dom"],
+    alias: [
+      { find: "@", replacement: path.resolve(import.meta.dirname, "src") },
+      { find: "@assets", replacement: path.resolve(import.meta.dirname, "..", "..", "attached_assets") },
+      // Use regex to match ONLY the bare 'react' specifier — NOT subpaths like
+      // 'react/jsx-runtime'. This forces both CJS require('react') and ESM
+      // import 'react' to the same physical file, giving a single
+      // ReactSharedInternals object and eliminating "Invalid hook call".
+      {
+        find: /^react$/,
+        replacement: path.resolve(import.meta.dirname, "node_modules/react/index.js"),
+      },
+      {
+        find: /^react-dom$/,
+        replacement: path.resolve(import.meta.dirname, "node_modules/react-dom/index.js"),
+      },
+    ],
+    dedupe: ["react", "react-dom", "@tanstack/react-query"],
+  },
+  optimizeDeps: {
+    include: [
+      "react",
+      "react-dom",
+      "react-dom/client",
+      "@tanstack/react-query",
+    ],
   },
   root: path.resolve(import.meta.dirname),
   build: {

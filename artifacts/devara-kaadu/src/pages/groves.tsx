@@ -115,7 +115,7 @@ export default function Groves() {
           </div>
         ) : (
           <div className="grid grid-cols-2 gap-3">
-            {groves?.map((grove) => (
+            {(Array.isArray(groves) ? groves : []).map((grove) => (
               <Link
                 key={grove.id}
                 href={`/groves/${grove.id}`}

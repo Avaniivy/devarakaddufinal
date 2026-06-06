@@ -10,8 +10,9 @@ export default function Legends() {
     legendType: legendType || undefined,
   });
 
-  const traditional = legends?.filter((l) => l.legendType === "traditional") ?? [];
-  const scientific = legends?.filter((l) => l.legendType === "scientific") ?? [];
+  const legendsList = Array.isArray(legends) ? legends : [];
+  const traditional = legendsList.filter((l) => l.legendType === "traditional");
+  const scientific = legendsList.filter((l) => l.legendType === "scientific");
 
   return (
     <div className="flex flex-col">

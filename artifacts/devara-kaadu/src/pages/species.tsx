@@ -77,7 +77,7 @@ export default function Species() {
             <p className="text-sm">No species found.</p>
           </div>
         ) : (
-          species?.map((s) => (
+          (Array.isArray(species) ? species : []).map((s) => (
             <div
               key={s.id}
               data-testid={`card-species-${s.id}`}
