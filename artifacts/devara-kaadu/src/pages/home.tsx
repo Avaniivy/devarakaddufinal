@@ -81,7 +81,7 @@ export default function Home() {
                 <div className="h-6 w-8 bg-white/20 rounded animate-pulse" />
               ) : (
                 <p className="text-white text-xl font-bold leading-none">
-                  {summary?.byStatus.find(s => s.conservationStatus === "Well-preserved")?.count ?? 0}
+                  {summary?.byStatus?.find(s => s.conservationStatus === "Well-preserved")?.count ?? 0}
                 </p>
               )}
             </div>
