@@ -38,7 +38,6 @@ export default function Groves() {
         <div className="relative flex-1">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <Input
-            data-testid="input-grove-search"
             placeholder="Search groves…"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
@@ -119,7 +118,6 @@ export default function Groves() {
               <Link
                 key={grove.id}
                 href={`/groves/${grove.id}`}
-                data-testid={`card-grove-${grove.id}`}
                 className="rounded-2xl overflow-hidden bg-card border border-border/60 flex flex-col active:scale-[0.97] transition-transform"
               >
                 <div className="relative h-28 bg-muted overflow-hidden">

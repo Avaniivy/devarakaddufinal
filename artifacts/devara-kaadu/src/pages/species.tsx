@@ -33,7 +33,6 @@ export default function Species() {
         <div className="relative">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <Input
-            data-testid="input-species-search"
             placeholder="Search by name…"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
@@ -80,7 +79,6 @@ export default function Species() {
           (Array.isArray(species) ? species : []).map((s) => (
             <div
               key={s.id}
-              data-testid={`card-species-${s.id}`}
               className="flex gap-3 bg-card border border-border/60 rounded-2xl overflow-hidden"
             >
               {/* Thumbnail */}

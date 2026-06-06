@@ -59,7 +59,6 @@ export default function Alerts() {
         </div>
         <Link
           href="/alerts/new"
-          data-testid="button-report-alert"
           className="flex items-center gap-1.5 bg-primary text-primary-foreground text-xs font-semibold px-3 py-2 rounded-xl hover:bg-primary/90 transition-colors active:scale-95"
         >
           <Plus className="h-3.5 w-3.5" />
@@ -73,7 +72,6 @@ export default function Alerts() {
           <button
             key={f.value}
             onClick={() => setStatusFilter(f.value)}
-            data-testid={f.value ? `filter-${f.value}` : "filter-all"}
             className={`shrink-0 px-3 py-1 rounded-full text-xs font-medium transition-colors ${
               statusFilter === f.value ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"
             }`}
@@ -98,7 +96,6 @@ export default function Alerts() {
           (Array.isArray(alerts) ? alerts : []).map((alert) => (
             <div
               key={alert.id}
-              data-testid={`card-alert-${alert.id}`}
               className="bg-card border border-border/60 rounded-2xl overflow-hidden"
             >
               <div className="flex items-center gap-3 px-4 pt-3.5 pb-2">
@@ -127,7 +124,7 @@ export default function Alerts() {
                   value={alert.status}
                   onValueChange={(v) => handleStatusChange(alert.id, v as "reported" | "investigating" | "resolved")}
                 >
-                  <SelectTrigger data-testid={`select-alert-status-${alert.id}`} className="w-36 h-7 text-[11px]">
+                  <SelectTrigger className="w-36 h-7 text-[11px]">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>

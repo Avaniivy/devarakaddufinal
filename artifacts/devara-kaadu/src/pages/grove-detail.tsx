@@ -63,7 +63,7 @@ export default function GroveDetail() {
   return (
     <div className="container mx-auto px-4 py-10 max-w-4xl">
       <Button variant="ghost" asChild className="mb-6 -ml-2">
-        <Link href="/groves" data-testid="link-back-to-groves">
+        <Link href="/groves">
           <ArrowLeft className="h-4 w-4 mr-2" />Back to Groves
         </Link>
       </Button>
@@ -76,7 +76,7 @@ export default function GroveDetail() {
         )}
         <div className="flex flex-wrap items-start justify-between gap-4 mb-4">
           <div>
-            <h1 className="text-4xl font-serif font-bold mb-2" data-testid="text-grove-name">{grove.name}</h1>
+            <h1 className="text-4xl font-serif font-bold mb-2">{grove.name}</h1>
             <div className="flex flex-wrap items-center gap-3 text-muted-foreground">
               <span className="flex items-center gap-1.5"><MapPin className="h-4 w-4" />{grove.district}, {grove.state}</span>
               {grove.area && <span className="flex items-center gap-1.5"><Leaf className="h-4 w-4" />{grove.area}</span>}
@@ -95,15 +95,15 @@ export default function GroveDetail() {
         <p className="text-foreground/80 leading-relaxed text-base">{grove.description}</p>
       </div>
 
-      <Tabs defaultValue="legends" data-testid="tabs-grove-detail">
+      <Tabs defaultValue="legends">
         <TabsList className="mb-6">
-          <TabsTrigger value="legends" data-testid="tab-legends">
+          <TabsTrigger value="legends">
             <BookOpen className="h-4 w-4 mr-2" />Myths & Legends
           </TabsTrigger>
-          <TabsTrigger value="species" data-testid="tab-species">
+          <TabsTrigger value="species">
             <Leaf className="h-4 w-4 mr-2" />Species ({species?.length ?? 0})
           </TabsTrigger>
-          <TabsTrigger value="alerts" data-testid="tab-alerts">
+          <TabsTrigger value="alerts">
             <AlertTriangle className="h-4 w-4 mr-2" />Alerts ({alerts?.length ?? 0})
           </TabsTrigger>
         </TabsList>
@@ -120,7 +120,7 @@ export default function GroveDetail() {
                   </h3>
                   <div className="space-y-4">
                     {traditionalLegends.map((legend) => (
-                      <Card key={legend.id} data-testid={`card-legend-${legend.id}`} className="border-amber-200/60 bg-amber-50/30 dark:bg-amber-950/10">
+                      <Card key={legend.id} className="border-amber-200/60 bg-amber-50/30 dark:bg-amber-950/10">
                         <CardHeader className="pb-2">
                           <CardTitle className="font-serif text-lg">{legend.title}</CardTitle>
                           {legend.deity && <p className="text-xs text-muted-foreground">Deity: {legend.deity}</p>}
@@ -141,7 +141,7 @@ export default function GroveDetail() {
                   </h3>
                   <div className="space-y-4">
                     {scientificLegends.map((legend) => (
-                      <Card key={legend.id} data-testid={`card-science-${legend.id}`} className="border-primary/20 bg-primary/5">
+                      <Card key={legend.id} className="border-primary/20 bg-primary/5">
                         <CardHeader className="pb-2">
                           <CardTitle className="font-serif text-lg">{legend.title}</CardTitle>
                         </CardHeader>
@@ -164,7 +164,7 @@ export default function GroveDetail() {
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {(Array.isArray(species) ? species : []).map((s) => (
-                <Card key={s.id} data-testid={`card-species-${s.id}`}>
+                <Card key={s.id}>
                   <CardHeader className="pb-2">
                     <div className="flex justify-between items-start gap-2">
                       <div>
@@ -196,7 +196,7 @@ export default function GroveDetail() {
           ) : (
             <div className="space-y-4">
               {(Array.isArray(alerts) ? alerts : []).map((alert) => (
-                <Card key={alert.id} data-testid={`card-alert-${alert.id}`}>
+                <Card key={alert.id}>
                   <CardHeader className="pb-2">
                     <div className="flex justify-between items-center gap-2">
                       <CardTitle className="text-base capitalize">{alert.alertType.replace(/_/g, " ")}</CardTitle>

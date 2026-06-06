@@ -132,7 +132,7 @@ export default function AlertNew() {
                     <FormLabel>Type of Threat</FormLabel>
                     <Select onValueChange={field.onChange} value={field.value}>
                       <FormControl>
-                        <SelectTrigger data-testid="select-alert-type">
+                        <SelectTrigger>
                           <SelectValue placeholder="Select threat type" />
                         </SelectTrigger>
                       </FormControl>
@@ -155,7 +155,7 @@ export default function AlertNew() {
                     <FormLabel>Sacred Grove (optional)</FormLabel>
                     <Select onValueChange={field.onChange} value={field.value}>
                       <FormControl>
-                        <SelectTrigger data-testid="select-grove">
+                        <SelectTrigger>
                           <SelectValue placeholder="Select a grove if known" />
                         </SelectTrigger>
                       </FormControl>
@@ -179,7 +179,6 @@ export default function AlertNew() {
                     <FormLabel>Description</FormLabel>
                     <FormControl>
                       <Textarea
-                        data-testid="input-alert-description"
                         placeholder="Describe what you observed. Include as much detail as possible — what happened, when, and the extent of damage."
                         className="min-h-[120px]"
                         {...field}
@@ -242,7 +241,6 @@ export default function AlertNew() {
                       accept="image/jpeg,image/png,image/webp"
                       className="sr-only"
                       onChange={handlePhotoSelect}
-                      data-testid="input-alert-photo"
                     />
                   </label>
                 )}
@@ -255,7 +253,7 @@ export default function AlertNew() {
                   <FormItem>
                     <FormLabel>Location (optional)</FormLabel>
                     <FormControl>
-                      <Input data-testid="input-alert-location" placeholder="e.g. Northern edge of grove, near the stream" {...field} />
+                      <Input placeholder="e.g. Northern edge of grove, near the stream" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -269,7 +267,7 @@ export default function AlertNew() {
                   <FormItem>
                     <FormLabel>Your Name (optional)</FormLabel>
                     <FormControl>
-                      <Input data-testid="input-alert-reporter" placeholder="Your name" {...field} />
+                      <Input placeholder="Your name" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -279,7 +277,6 @@ export default function AlertNew() {
               <div className="flex gap-3 pt-2">
                 <Button
                   type="submit"
-                  data-testid="button-submit-alert"
                   disabled={createAlert.isPending || isUploading}
                   className="flex-1"
                 >

@@ -23,9 +23,9 @@ export default function Legends() {
 
       <Tabs defaultValue="all" onValueChange={(v) => setLegendType(v === "all" ? "" : v)} className="flex flex-col flex-1">
         <TabsList className="mx-4 mb-4 grid grid-cols-3 h-9">
-          <TabsTrigger value="all" data-testid="tab-all-legends" className="text-xs">All</TabsTrigger>
-          <TabsTrigger value="traditional" data-testid="tab-traditional" className="text-xs">Traditional</TabsTrigger>
-          <TabsTrigger value="scientific" data-testid="tab-scientific" className="text-xs">Scientific</TabsTrigger>
+          <TabsTrigger value="all" className="text-xs">All</TabsTrigger>
+          <TabsTrigger value="traditional" className="text-xs">Traditional</TabsTrigger>
+          <TabsTrigger value="scientific" className="text-xs">Scientific</TabsTrigger>
         </TabsList>
 
         {["all", "traditional", "scientific"].map((tab) => (
@@ -49,7 +49,6 @@ export default function Legends() {
                 return (
                   <div
                     key={legend.id}
-                    data-testid={`card-legend-${legend.id}`}
                     className={`rounded-2xl p-4 border ${
                       isTraditional
                         ? "bg-amber-50/60 border-amber-100"
