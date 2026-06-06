@@ -128,7 +128,7 @@ export default function Home() {
               ? Array.from({ length: 4 }).map((_, i) => (
                   <div key={i} className="shrink-0 w-40 h-52 bg-muted rounded-2xl animate-pulse" />
                 ))
-              : groves?.map((grove) => (
+              : (groves ?? []).map((grove) => (
                   <Link
                     key={grove.id}
                     href={`/groves/${grove.id}`}
@@ -183,7 +183,7 @@ export default function Home() {
             </div>
           ) : (
             <div className="space-y-2">
-              {recentAlerts?.slice(0, 4).map((alert) => (
+              {(recentAlerts ?? []).slice(0, 4).map((alert) => (
                 <Link
                   key={alert.id}
                   href="/alerts"
