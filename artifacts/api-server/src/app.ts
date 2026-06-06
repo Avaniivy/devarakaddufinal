@@ -7,6 +7,7 @@ import { logger } from "./lib/logger";
 
 const app: Express = express();
 
+// Strip query params from logged URLs so we don't accidentally log sensitive values
 app.use(
   pinoHttp({
     logger,
@@ -26,6 +27,7 @@ app.use(
     },
   }),
 );
+
 app.use(cors({ origin: true, credentials: true }));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
@@ -38,9 +40,10 @@ app.use(
     saveUninitialized: false,
     cookie: {
       httpOnly: true,
+      // only send over HTTPS in prod
       secure: process.env.NODE_ENV === "production",
       sameSite: "lax",
-      maxAge: 7 * 24 * 60 * 60 * 1000,
+      maxAge: 7 * 24 * 60 * 60 * 1000, // 1 week
     },
   }),
 );

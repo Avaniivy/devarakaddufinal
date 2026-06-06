@@ -44,6 +44,16 @@ Thumbs.db
 .cursor/rules/nx-rules.mdc
 .github/instructions/nx.instructions.md
 
-# Replit
+# Replit internals
 .cache/
 .local/
+.agents/
+replit.md
+.replit
+.replit-artifact
+devara-kaadu-code.txt
+
+# env
+.env
+.env.local
+.env.*.local

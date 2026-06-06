@@ -5,6 +5,7 @@ import { eq } from "drizzle-orm";
 
 const router = Router();
 
+// Returns the currently logged-in user from session (used by the frontend on load)
 router.get("/auth/me", (req, res) => {
   if (!req.session.userId) {
     res.status(401).json({ error: "Not authenticated" });
@@ -34,6 +35,7 @@ router.post("/auth/login", async (req, res) => {
     .where(eq(usersTable.username, username.trim().toLowerCase()))
     .limit(1);
 
+  // Use a generic message so we don't reveal whether the username exists
   if (!user) {
     res.status(401).json({ error: "Invalid username or password" });
     return;
@@ -104,6 +106,7 @@ router.post("/auth/signup", async (req, res) => {
     })
     .returning();
 
+  // Log them in immediately after signup
   req.session.userId = newUser.id;
   req.session.username = newUser.username;
   req.session.displayName = newUser.displayName ?? undefined;
